@@ -1,0 +1,352 @@
+import Image from "next/image";
+import Link from "next/link";
+import {
+  Sparkles,
+  CalendarDays,
+  CreditCard,
+  HeartHandshake,
+  Video,
+  Leaf,
+  Heart,
+  Hand,
+  MapPin,
+  ChevronRight,
+} from "lucide-react";
+import {
+  Container,
+  Badge,
+  SectionTitle,
+  Card,
+  ButtonLink,
+  LeafDivider,
+  HaloStrong,
+} from "@/components/ui";
+import { SITE } from "@/lib/config";
+import DistancePreview from "@/components/DistancePreview";
+import { t } from "@/lib/textes";
+import { chargerTextes } from "@/lib/textes-server";
+
+const etapes = [
+  {
+    icon: Sparkles,
+    titre: "Vous choisissez votre soin",
+    texte:
+      "Consultation, massage ou atelier : vous trouvez la formule qui vous ressemble, avec des tarifs clairs.",
+  },
+  {
+    icon: CalendarDays,
+    titre: "Vous réservez votre créneau",
+    texte:
+      "Les disponibilités s'affichent en temps réel. Pour un massage, le supplément kilométrique est calculé automatiquement depuis votre adresse.",
+  },
+  {
+    icon: CreditCard,
+    titre: "Vous réglez en ligne",
+    texte:
+      "Paiement intégral sécurisé à la réservation. Simple et sans surprise.",
+  },
+  {
+    icon: HeartHandshake,
+    titre: "Vous êtes accompagnées",
+    texte:
+      "Confirmation immédiate, lien visio envoyé automatiquement et rappel la veille. Il ne reste qu'à profiter.",
+  },
+];
+
+export default async function Home() {
+  const tx = await chargerTextes();
+  return (
+    <>
+      {/* ---------- HERO ---------- */}
+      <section className="relative overflow-hidden">
+        <Image
+          src="/images/hero.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover opacity-45"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/60 via-forest-deep/50 to-forest-deep" />
+        <HaloStrong className="left-1/2 top-1/3 h-[480px] w-[760px] -translate-x-1/2" />
+
+        <Container className="relative flex flex-col items-center py-24 text-center sm:py-32">
+          <Badge>{t(tx, "accueil.badge")}</Badge>
+          <h1 className="mt-6 max-w-3xl font-serif text-4xl font-medium leading-[1.15] text-cream sm:text-6xl">
+            {t(tx, "accueil.h1")}
+            <span className="mt-3 block font-sans text-base font-medium tracking-[0.12em] text-bronze sm:text-lg">
+              {t(tx, "accueil.sous_titre")}
+            </span>
+          </h1>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-cream/70 sm:text-lg">
+            {t(tx, "accueil.intro")}
+          </p>
+          <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+            <ButtonLink href="/naturopathie">
+              {t(tx, "accueil.cta1")}
+            </ButtonLink>
+            <ButtonLink href="/massages" variant="ghost">
+              {t(tx, "accueil.cta2")}
+            </ButtonLink>
+          </div>
+          <div className="mt-11 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-xs text-cream/55">
+            <span className="flex items-center gap-1.5">
+              <Video size={13} className="text-bronze" /> {t(tx, "accueil.pastille_visio")}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <CreditCard size={13} className="text-bronze" /> {t(tx, "accueil.pastille_paiement")}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <CalendarDays size={13} className="text-bronze" /> {t(tx, "accueil.pastille_rappel")}
+            </span>
+          </div>
+        </Container>
+      </section>
+
+      {/* ---------- DEUX UNIVERS ---------- */}
+      <section className="relative py-20 sm:py-24">
+        <Container>
+          <SectionTitle
+            center
+            eyebrow={t(tx, "accueil.univers_eyebrow")}
+            title={t(tx, "accueil.univers_titre")}
+            subtitle={t(tx, "accueil.univers_sous")}
+          />
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            <Link
+              href="/naturopathie"
+              className="group relative overflow-hidden rounded-3xl border border-bronze/25 bg-forest/60 transition-colors hover:border-bronze/50"
+            >
+              <Image
+                src="/images/naturo.jpg"
+                alt=""
+                width={800}
+                height={260}
+                className="h-52 w-full object-cover opacity-55 transition-opacity group-hover:opacity-70"
+              />
+              <div className="p-7">
+                <Leaf size={24} className="text-sage" />
+                <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-bronze">
+      {t(tx, "accueil.card_naturo_badge")}
+                </p>
+                <h3 className="mt-2 font-serif text-2xl text-cream">
+{t(tx, "accueil.card_naturo_titre")}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-cream/60">
+                  {t(tx, "accueil.card_naturo_texte")}
+
+                </p>
+                <ul className="mt-4 space-y-1.5 text-sm text-cream/70">
+                  <li>· {t(tx, "accueil.card_naturo_l1")}</li>
+                  <li>· {t(tx, "accueil.card_naturo_l2")}</li>
+                  <li>· {t(tx, "accueil.card_naturo_l3")}</li>
+                </ul>
+                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-glow">
+{t(tx, "accueil.card_naturo_lien")}{" "}
+                  <ChevronRight
+                    size={15}
+                    className="transition-transform group-hover:translate-x-0.5"
+                  />
+                </span>
+              </div>
+            </Link>
+
+            <Link
+              href="/massages"
+              className="group relative overflow-hidden rounded-3xl border border-bronze/25 bg-forest/60 transition-colors hover:border-bronze/50"
+            >
+              <Image
+                src="/images/massage-domicile.jpg"
+                alt=""
+                width={800}
+                height={260}
+                className="h-52 w-full object-cover opacity-55 transition-opacity group-hover:opacity-70"
+              />
+              <div className="p-7">
+                <Heart size={24} className="text-sage" />
+                <h3 className="mt-4 font-serif text-2xl text-cream">
+{t(tx, "accueil.card_massage_titre")}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-cream/60">
+                  {t(tx, "accueil.card_massage_texte")}
+                </p>
+                <ul className="mt-4 space-y-1.5 text-sm text-cream/70">
+                  <li>· {t(tx, "accueil.card_massage_l1")}</li>
+                  <li>· {t(tx, "accueil.card_massage_l2")}</li>
+                  <li>· {t(tx, "accueil.card_massage_l3")}</li>
+                </ul>
+                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-glow">
+{t(tx, "accueil.card_massage_lien")}{" "}
+                  <ChevronRight
+                    size={15}
+                    className="transition-transform group-hover:translate-x-0.5"
+                  />
+                </span>
+              </div>
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* ---------- COMMENT ÇA SE PASSE ---------- */}
+      <section className="relative py-20 sm:py-24">
+        <HaloStrong className="left-1/2 top-0 h-[380px] w-[900px] -translate-x-1/2" />
+        <Container className="relative">
+          <SectionTitle
+            center
+            eyebrow={t(tx, "accueil.pratique_eyebrow")}
+            title={t(tx, "accueil.pratique_titre")}
+          />
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {etapes.map((e, i) => (
+              <Card key={e.titre} className="relative">
+                <span className="absolute right-6 top-6 font-serif text-4xl text-bronze/25">
+                  0{i + 1}
+                </span>
+                <e.icon size={22} className="text-bronze" />
+                <h3 className="mt-4 font-serif text-lg text-cream">
+                  {t(tx, `accueil.etape${i + 1}_titre`)}
+                </h3>
+                <p className="mt-2 text-[13px] leading-relaxed text-cream/60">
+                  {t(tx, `accueil.etape${i + 1}_texte`)}
+                </p>
+              </Card>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* ---------- ZONE DE DÉPLACEMENT ---------- */}
+      <section className="relative py-20 sm:py-24">
+        <Container>
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <div>
+              <Badge>{t(tx, "accueil.km_badge")}</Badge>
+              <h2 className="mt-4 font-serif text-3xl font-medium leading-tight text-cream sm:text-4xl">
+                {t(tx, "accueil.km_titre")}
+              </h2>
+              <p className="mt-4 text-[15px] leading-relaxed text-cream/65">
+                {t(tx, "accueil.km_texte")}
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <ButtonLink href="/massages#zone">
+                  {t(tx, "accueil.km_cta1")}
+                </ButtonLink>
+                <ButtonLink href="/massages" variant="ghost">
+                  {t(tx, "accueil.km_cta2")}
+                </ButtonLink>
+              </div>
+            </div>
+            <Card className="p-8">
+              <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-bronze">
+                <MapPin size={14} /> {t(tx, "accueil.km_apercu")}
+              </p>
+              <div className="mt-5">
+                <DistancePreview />
+              </div>
+            </Card>
+          </div>
+        </Container>
+      </section>
+
+      {/* ---------- ATELIER LSF ---------- */}
+      <section className="relative py-20 sm:py-24">
+        <Container>
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <div className="order-2 lg:order-1">
+              <Image
+                src="/images/mains-bebe.jpg"
+                alt="Main de femme et main de bébé"
+                width={800}
+                height={520}
+                className="w-full rounded-3xl border border-bronze/25 object-cover"
+              />
+            </div>
+            <div className="order-1 lg:order-2">
+              <Badge>{t(tx, "accueil.lsf_badge")}</Badge>
+              <h2 className="mt-4 font-serif text-3xl font-medium leading-tight text-cream sm:text-4xl">
+                {t(tx, "accueil.lsf_titre")}
+              </h2>
+              <p className="mt-4 text-[15px] leading-relaxed text-cream/65">
+                L&apos;atelier de langue des signes française pour bébé vous
+                donne les signes essentiels du quotidien — besoins, émotions,
+                envies — pour communiquer avec votre tout-petit dès ses
+                premiers mois.
+              </p>
+              <ul className="mt-5 space-y-2 text-sm text-cream/70">
+                <li className="flex items-center gap-2.5">
+                  <Hand size={15} className="text-bronze" /> {t(tx, "accueil.lsf_l1")}
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <Video size={15} className="text-bronze" /> {t(tx, "accueil.lsf_l2")}
+                </li>
+              </ul>
+              <div className="mt-7">
+                <ButtonLink href="/atelier-lsf">
+                  Découvrir l&apos;atelier
+                </ButtonLink>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ---------- À PROPOS ---------- */}
+      <section className="relative py-20 sm:py-24">
+        <HaloStrong className="left-1/2 top-1/2 h-[420px] w-[760px] -translate-x-1/2" />
+        <Container className="relative flex flex-col items-center text-center">
+          <Image
+            src="/images/logo.png"
+            alt="Entre mes mains"
+            width={240}
+            height={153}
+            className="h-[130px] w-auto sm:h-[150px]"
+          />
+          <LeafDivider className="mt-8" />
+          <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-cream/65">
+            {SITE.name} réunit trois univers qui se répondent : la
+            naturopathie, pour comprendre et soutenir votre vitalité ; le
+            massage bien-être, pour relâcher et accompagner les grands
+            moments de la vie ; et les ateliers de signes associés à la
+            parole, pour offrir à bébé ses premiers mots, avec les mains.
+            <br />
+            <br />
+            Une approche douce, fondée sur l&apos;écoute, le respect du rythme
+            de chacun et des gestes précis, du tout-petit à l&apos;adulte.
+          </p>
+          <div className="mt-8">
+            <ButtonLink href="/contact" variant="ghost">
+              {t(tx, "accueil.apropos_cta")}
+            </ButtonLink>
+          </div>
+        </Container>
+      </section>
+
+      {/* ---------- CTA FINAL ---------- */}
+      <section className="relative overflow-hidden py-24">
+        <Image
+          src="/images/bebe.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover opacity-35"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-forest-deep via-forest-deep/70 to-forest-deep" />
+        <Container className="relative flex flex-col items-center text-center">
+          <h2 className="max-w-2xl font-serif text-3xl font-medium leading-tight text-cream sm:text-5xl">
+            {t(tx, "accueil.cta_final_titre")}
+          </h2>
+          <p className="mt-5 max-w-lg text-[15px] text-cream/65">
+            {t(tx, "accueil.cta_final_texte")}
+          </p>
+          <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+            <ButtonLink href="/reserver">{t(tx, "accueil.cta_final_b1")}</ButtonLink>
+            <ButtonLink href="/contact" variant="ghost">
+              {t(tx, "accueil.cta_final_b2")}
+            </ButtonLink>
+          </div>
+        </Container>
+      </section>
+    </>
+  );
+}
